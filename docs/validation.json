@@ -1,0 +1,19 @@
+{
+  "data": {
+    "result": "succeededWithWarnings",
+    "errorCount": 0,
+    "warningCount": 1,
+    "reportPath": "Pulse Commerce.Report",
+    "diagnostics": {
+      "PBIR_SCHEMA_UNREACHABLE": {
+        "severity": "warning",
+        "items": [
+          {
+            "message": "JSON Schema \"https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json\" could not be fetched; schema validation skipped for: Pulse Commerce.pbip",
+            "file": "Pulse Commerce.pbip"
+          }
+        ]
+      }
+    }
+  }
+}
