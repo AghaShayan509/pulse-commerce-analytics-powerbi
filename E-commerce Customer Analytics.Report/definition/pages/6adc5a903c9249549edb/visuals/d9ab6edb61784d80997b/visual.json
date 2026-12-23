@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Mean bounce rate KPI 3"
                 }
               },
-              "queryRef": "Measures.Mean bounce rate KPI 3",
+              "queryRef": "Analytics Measures.Mean bounce rate KPI 3",
               "nativeQueryRef": "Mean bounce rate KPI 3"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Mean bounce rate KPI 3"

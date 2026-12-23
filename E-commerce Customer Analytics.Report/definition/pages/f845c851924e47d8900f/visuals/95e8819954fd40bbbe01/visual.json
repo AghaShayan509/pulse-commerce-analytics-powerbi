@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate KPI 5"
                 }
               },
-              "queryRef": "Measures.Conversion rate KPI 5",
+              "queryRef": "Analytics Measures.Conversion rate KPI 5",
               "nativeQueryRef": "Conversion rate KPI 5"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate KPI 5"

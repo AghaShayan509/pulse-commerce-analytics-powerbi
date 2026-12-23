@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Avg. page count KPI 3"
                 }
               },
-              "queryRef": "Measures.Avg. page count KPI 3",
+              "queryRef": "Analytics Measures.Avg. page count KPI 3",
               "nativeQueryRef": "Avg. page count KPI 3"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Avg. page count KPI 3"

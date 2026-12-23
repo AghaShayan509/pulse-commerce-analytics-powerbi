@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Month"
+                      "Entity": "Dim Month"
                     }
                   },
                   "Property": "Month"
                 }
               },
-              "queryRef": "Month.Month",
+              "queryRef": "Dim Month.Month",
               "nativeQueryRef": "Month"
             }
           ]
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Average product pages"
                 }
               },
-              "queryRef": "Measures.Average product pages",
+              "queryRef": "Analytics Measures.Average product pages",
               "nativeQueryRef": "Average product pages"
             },
             {
@@ -52,13 +52,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Average administrative pages"
                 }
               },
-              "queryRef": "Measures.Average administrative pages",
+              "queryRef": "Analytics Measures.Average administrative pages",
               "nativeQueryRef": "Average administrative pages"
             },
             {
@@ -66,13 +66,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Average information pages"
                 }
               },
-              "queryRef": "Measures.Average information pages",
+              "queryRef": "Analytics Measures.Average information pages",
               "nativeQueryRef": "Average information pages"
             }
           ]
@@ -84,13 +84,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Average page count"
                 }
               },
-              "queryRef": "Measures.Average page count",
+              "queryRef": "Analytics Measures.Average page count",
               "nativeQueryRef": "Average page count"
             },
             {
@@ -98,13 +98,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate"
                 }
               },
-              "queryRef": "Measures.Conversion rate",
+              "queryRef": "Analytics Measures.Conversion rate",
               "nativeQueryRef": "Conversion rate"
             }
           ]

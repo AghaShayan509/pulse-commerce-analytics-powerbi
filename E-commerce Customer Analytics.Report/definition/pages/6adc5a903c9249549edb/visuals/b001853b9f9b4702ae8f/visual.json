@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Avg. product minutes KPI 3"
                 }
               },
-              "queryRef": "Measures.Avg. product minutes KPI 3",
+              "queryRef": "Analytics Measures.Avg. product minutes KPI 3",
               "nativeQueryRef": "Avg. product minutes KPI 3"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Avg. product minutes KPI 3"

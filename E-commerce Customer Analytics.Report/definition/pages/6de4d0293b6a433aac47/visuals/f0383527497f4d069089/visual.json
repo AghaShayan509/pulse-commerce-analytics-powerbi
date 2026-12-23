@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Frame 2"
                 }
               },
-              "queryRef": "Measures.Frame 2",
+              "queryRef": "Analytics Measures.Frame 2",
               "nativeQueryRef": "Frame 2"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Frame 2"

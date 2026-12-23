@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Star schema diagram"
                 }
               },
-              "queryRef": "Measures.Star schema diagram",
+              "queryRef": "Analytics Measures.Star schema diagram",
               "nativeQueryRef": "Star schema diagram"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Star schema diagram"

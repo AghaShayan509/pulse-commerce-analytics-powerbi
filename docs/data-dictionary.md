@@ -36,3 +36,15 @@ Trend metric contains two values: Volume and Conversion. It has no relationship 
 
 ## V2 dynamic display measures
 Native Card image measures use gradient SVG sparklines calculated from observed monthly values. The aesthetic surfaces and calligraphy are original vector artwork. Returning, new and other shares use the selected session count as denominator, with explicit segmented share display. Native charts retain tooltip bindings and normal Power BI filtering.
+
+
+## Desktop model table names
+
+- Dim Month (formerly Month)
+- Dim Visitor (formerly Visitor)
+- Dim Traffic (formerly Traffic)
+- Dim Day Type (formerly Day Type)
+- Dim Purchase Outcome (formerly Purchase Outcome)
+- Fact Sessions (formerly Sessions)
+- Analytics Measures (formerly Measures)
+- Trend Metric Selector (formerly Trend metric)

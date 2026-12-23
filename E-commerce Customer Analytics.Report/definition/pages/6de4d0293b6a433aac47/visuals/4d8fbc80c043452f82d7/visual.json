@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Traffic"
+                      "Entity": "Dim Traffic"
                     }
                   },
                   "Property": "Traffic Code"
                 }
               },
-              "queryRef": "Traffic.Traffic Code",
+              "queryRef": "Dim Traffic.Traffic Code",
               "nativeQueryRef": "Traffic Code"
             },
             {
@@ -34,13 +34,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Analytics Measures.Sessions",
               "nativeQueryRef": "Sessions"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Purchasing sessions"
                 }
               },
-              "queryRef": "Measures.Purchasing sessions",
+              "queryRef": "Analytics Measures.Purchasing sessions",
               "nativeQueryRef": "Purchasing sessions"
             },
             {
@@ -62,13 +62,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate"
                 }
               },
-              "queryRef": "Measures.Conversion rate",
+              "queryRef": "Analytics Measures.Conversion rate",
               "nativeQueryRef": "Conversion rate"
             },
             {
@@ -76,13 +76,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Mean bounce rate"
                 }
               },
-              "queryRef": "Measures.Mean bounce rate",
+              "queryRef": "Analytics Measures.Mean bounce rate",
               "nativeQueryRef": "Mean bounce rate"
             }
           ]

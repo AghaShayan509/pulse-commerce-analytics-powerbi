@@ -17,6 +17,31 @@
   "native_mobile_pages": 5,
   "measures": 50,
   "static_svg_xml_validated": 6,
-  "native_pbip_authoring_cli": "0 errors, 0 warnings",
-  "engine_rendered": false
+  "native_pbip_authoring_cli": "0 errors; 1 warning: remote PBIP root schema unavailable (unchanged root file)",
+  "engine_rendered": false,
+  "desktop_compatibility_patch": {
+    "error": "Unsupported Table name \"Measures\" has been found in data model schema.",
+    "renamed_tables": {
+      "Month": "Dim Month",
+      "Visitor": "Dim Visitor",
+      "Traffic": "Dim Traffic",
+      "Day Type": "Dim Day Type",
+      "Purchase Outcome": "Dim Purchase Outcome",
+      "Sessions": "Fact Sessions",
+      "Measures": "Analytics Measures",
+      "Trend metric": "Trend Metric Selector"
+    },
+    "report_json_files_updated": 56,
+    "report_entities_checked": 146,
+    "report_query_refs_checked": 122,
+    "all_partition_sources_unchanged": true,
+    "desktop_open_verified": false,
+    "bare_table_dax_reference_fixed": "Sessions measure: COUNTROWS('Fact Sessions')",
+    "all_legacy_qualified_and_bare_dax_references_removed": true,
+    "all_DAX_table_references_resolved": 64,
+    "all_DAX_qualified_column_references_resolved": 63,
+    "all_DAX_unqualified_measure_or_virtual_column_references_resolved": 185,
+    "all_5_foreign_key_relationships_verified": true,
+    "pbip_and_pbir_relative_paths_verified": true
+  }
 }

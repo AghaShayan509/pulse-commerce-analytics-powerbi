@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Visitor"
+                      "Entity": "Dim Visitor"
                     }
                   },
                   "Property": "Visitor Type"
                 }
               },
-              "queryRef": "Visitor.Visitor Type",
+              "queryRef": "Dim Visitor.Visitor Type",
               "nativeQueryRef": "Visitor Type"
             }
           ]
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Average product minutes"
                 }
               },
-              "queryRef": "Measures.Average product minutes",
+              "queryRef": "Analytics Measures.Average product minutes",
               "nativeQueryRef": "Average product minutes"
             }
           ]
@@ -56,13 +56,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Average page count"
                 }
               },
-              "queryRef": "Measures.Average page count",
+              "queryRef": "Analytics Measures.Average page count",
               "nativeQueryRef": "Average page count"
             },
             {
@@ -70,13 +70,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate"
                 }
               },
-              "queryRef": "Measures.Conversion rate",
+              "queryRef": "Analytics Measures.Conversion rate",
               "nativeQueryRef": "Conversion rate"
             }
           ]

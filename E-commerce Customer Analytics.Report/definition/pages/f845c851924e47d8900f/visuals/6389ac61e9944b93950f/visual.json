@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Month"
+                      "Entity": "Dim Month"
                     }
                   },
                   "Property": "Month"
                 }
               },
-              "queryRef": "Month.Month",
+              "queryRef": "Dim Month.Month",
               "nativeQueryRef": "Month"
             }
           ]
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Trend: no purchase"
                 }
               },
-              "queryRef": "Measures.Trend: no purchase",
+              "queryRef": "Analytics Measures.Trend: no purchase",
               "nativeQueryRef": "Trend: no purchase"
             },
             {
@@ -52,13 +52,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Trend: purchase"
                 }
               },
-              "queryRef": "Measures.Trend: purchase",
+              "queryRef": "Analytics Measures.Trend: purchase",
               "nativeQueryRef": "Trend: purchase"
             },
             {
@@ -66,13 +66,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Trend: conversion %"
                 }
               },
-              "queryRef": "Measures.Trend: conversion %",
+              "queryRef": "Analytics Measures.Trend: conversion %",
               "nativeQueryRef": "Trend: conversion %"
             }
           ]
@@ -84,13 +84,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Analytics Measures.Sessions",
               "nativeQueryRef": "Sessions"
             },
             {
@@ -98,13 +98,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Purchasing sessions"
                 }
               },
-              "queryRef": "Measures.Purchasing sessions",
+              "queryRef": "Analytics Measures.Purchasing sessions",
               "nativeQueryRef": "Purchasing sessions"
             },
             {
@@ -112,13 +112,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate"
                 }
               },
-              "queryRef": "Measures.Conversion rate",
+              "queryRef": "Analytics Measures.Conversion rate",
               "nativeQueryRef": "Conversion rate"
             }
           ]

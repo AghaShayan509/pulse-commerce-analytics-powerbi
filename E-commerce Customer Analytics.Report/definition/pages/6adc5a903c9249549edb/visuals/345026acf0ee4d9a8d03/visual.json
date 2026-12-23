@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Month"
+                      "Entity": "Dim Month"
                     }
                   },
                   "Property": "Month"
                 }
               },
-              "queryRef": "Month.Month",
+              "queryRef": "Dim Month.Month",
               "nativeQueryRef": "Month"
             }
           ]
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Mean bounce rate"
                 }
               },
-              "queryRef": "Measures.Mean bounce rate",
+              "queryRef": "Analytics Measures.Mean bounce rate",
               "nativeQueryRef": "Mean bounce rate"
             },
             {
@@ -52,13 +52,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Mean exit rate"
                 }
               },
-              "queryRef": "Measures.Mean exit rate",
+              "queryRef": "Analytics Measures.Mean exit rate",
               "nativeQueryRef": "Mean exit rate"
             }
           ]
@@ -70,13 +70,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Analytics Measures.Sessions",
               "nativeQueryRef": "Sessions"
             },
             {
@@ -84,13 +84,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate"
                 }
               },
-              "queryRef": "Measures.Conversion rate",
+              "queryRef": "Analytics Measures.Conversion rate",
               "nativeQueryRef": "Conversion rate"
             }
           ]

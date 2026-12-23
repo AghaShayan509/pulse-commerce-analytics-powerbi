@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Day Type"
+                      "Entity": "Dim Day Type"
                     }
                   },
                   "Property": "Day Type"
                 }
               },
-              "queryRef": "Day Type.Day Type",
+              "queryRef": "Dim Day Type.Day Type",
               "nativeQueryRef": "Day Type"
             }
           ]
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Conversion rate"
                 }
               },
-              "queryRef": "Measures.Conversion rate",
+              "queryRef": "Analytics Measures.Conversion rate",
               "nativeQueryRef": "Conversion rate"
             }
           ]
@@ -56,13 +56,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Analytics Measures.Sessions",
               "nativeQueryRef": "Sessions"
             },
             {
@@ -70,13 +70,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Purchasing sessions"
                 }
               },
-              "queryRef": "Measures.Purchasing sessions",
+              "queryRef": "Analytics Measures.Purchasing sessions",
               "nativeQueryRef": "Purchasing sessions"
             }
           ]

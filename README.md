@@ -56,11 +56,15 @@ Sakar, C. & Kastro, Y. (2018). *Online Shoppers Purchasing Intention Dataset* [D
 
 The original UCI CSV is included unmodified. All 12,330 records are retained, including 125 feature-identical rows, because no source session identifiers are supplied. A sequential internal key is added, page count and duration sums are derived, and encoded categories receive readable labels without invented channel, country or device names.
 
+## Desktop compatibility patch
+
+Power BI Desktop rejected the reserved table name `Measures`. The table is now named `Analytics Measures`, and all native report field bindings and semantic model references have been migrated. The remaining model tables use explicit Dim, Fact or Selector names to avoid exact engine-keyword collisions. The source rows, measures, report design, mobile layouts and project filenames are unchanged. The compatibility patch has been validated structurally; actual Desktop opening remains to be confirmed.
+
 ## Implementation and validation
 
 - Power BI Project (PBIP), enhanced report (PBIR), TMSL semantic model (model.bim), Power Query M and DAX.
 - 85 native visual containers, 53 explicitly configured mobile placements across five report pages, 50 measures, 16 native charts with tooltip fields and 122 checked model-field references.
-- Microsoft report authoring CLI: **0 errors and 0 warnings** for V2. All five model relationships, compressed fact data, SVG frame XML, selector bindings and official mobile layout schema were independently validated.
+- Microsoft report authoring CLI: **0 errors** for the Desktop compatibility patch; one warning because the remote root PBIP schema was unreachable (the root file is unchanged). All five model relationships, compressed fact data, SVG frame XML, selector bindings and official mobile layout schema were independently validated.
 - Actual Power BI Desktop or Service rendering and interaction testing remain necessary. The visual previews are not engine captures.
 
 Download or clone all project files together. Open `E-commerce Customer Analytics.pbip` in current Power BI Desktop, refresh, and test the navigation, filters and trend selector. Select **View → Mobile layout** to inspect the phone placements. No external credentials or absolute file paths are required to refresh the embedded data.

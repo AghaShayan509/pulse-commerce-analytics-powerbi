@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Purchasing sessions KPI 1"
                 }
               },
-              "queryRef": "Measures.Purchasing sessions KPI 1",
+              "queryRef": "Analytics Measures.Purchasing sessions KPI 1",
               "nativeQueryRef": "Purchasing sessions KPI 1"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Purchasing sessions KPI 1"

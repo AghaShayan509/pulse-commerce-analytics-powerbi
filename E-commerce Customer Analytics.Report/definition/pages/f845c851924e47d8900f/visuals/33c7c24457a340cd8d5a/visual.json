@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Purchase Outcome"
+                      "Entity": "Dim Purchase Outcome"
                     }
                   },
                   "Property": "Purchase Outcome"
                 }
               },
-              "queryRef": "Purchase Outcome.Purchase Outcome",
+              "queryRef": "Dim Purchase Outcome.Purchase Outcome",
               "nativeQueryRef": "Purchase Outcome"
             }
           ]
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Analytics Measures.Sessions",
               "nativeQueryRef": "Sessions"
             }
           ]
@@ -56,13 +56,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Analytics Measures.Sessions",
               "nativeQueryRef": "Sessions"
             }
           ]

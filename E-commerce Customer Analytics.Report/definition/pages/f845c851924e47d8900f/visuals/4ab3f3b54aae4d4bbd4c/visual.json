@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Trend metric"
+                      "Entity": "Trend Metric Selector"
                     }
                   },
                   "Property": "Metric"
                 }
               },
-              "queryRef": "Trend metric.Metric",
+              "queryRef": "Trend Metric Selector.Metric",
               "nativeQueryRef": "Metric"
             }
           ]

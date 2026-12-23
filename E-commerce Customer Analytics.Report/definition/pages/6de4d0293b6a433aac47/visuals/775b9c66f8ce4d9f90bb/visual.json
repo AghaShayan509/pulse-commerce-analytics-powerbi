@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Visitor"
+                      "Entity": "Dim Visitor"
                     }
                   },
                   "Property": "Visitor Type"
                 }
               },
-              "queryRef": "Visitor.Visitor Type",
+              "queryRef": "Dim Visitor.Visitor Type",
               "nativeQueryRef": "Visitor Type"
             }
           ]

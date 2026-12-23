@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Cohort strip 4"
                 }
               },
-              "queryRef": "Measures.Cohort strip 4",
+              "queryRef": "Analytics Measures.Cohort strip 4",
               "nativeQueryRef": "Cohort strip 4"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "Cohort strip 4"

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "New visitor sessions KPI 2"
                 }
               },
-              "queryRef": "Measures.New visitor sessions KPI 2",
+              "queryRef": "Analytics Measures.New visitor sessions KPI 2",
               "nativeQueryRef": "New visitor sessions KPI 2"
             }
           ]
@@ -337,7 +337,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Analytics Measures"
                     }
                   },
                   "Property": "New visitor sessions KPI 2"

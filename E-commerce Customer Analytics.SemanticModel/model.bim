@@ -8,7 +8,7 @@
     "sourceQueryCulture": "en-US",
     "tables": [
       {
-        "name": "Month",
+        "name": "Dim Month",
         "isHidden": false,
         "columns": [
           {
@@ -34,7 +34,7 @@
         ],
         "partitions": [
           {
-            "name": "Month",
+            "name": "Dim Month",
             "mode": "import",
             "source": {
               "type": "m",
@@ -44,7 +44,7 @@
         ]
       },
       {
-        "name": "Visitor",
+        "name": "Dim Visitor",
         "isHidden": false,
         "columns": [
           {
@@ -63,7 +63,7 @@
         ],
         "partitions": [
           {
-            "name": "Visitor",
+            "name": "Dim Visitor",
             "mode": "import",
             "source": {
               "type": "m",
@@ -73,7 +73,7 @@
         ]
       },
       {
-        "name": "Traffic",
+        "name": "Dim Traffic",
         "isHidden": false,
         "columns": [
           {
@@ -99,7 +99,7 @@
         ],
         "partitions": [
           {
-            "name": "Traffic",
+            "name": "Dim Traffic",
             "mode": "import",
             "source": {
               "type": "m",
@@ -109,7 +109,7 @@
         ]
       },
       {
-        "name": "Day Type",
+        "name": "Dim Day Type",
         "isHidden": false,
         "columns": [
           {
@@ -128,7 +128,7 @@
         ],
         "partitions": [
           {
-            "name": "Day Type",
+            "name": "Dim Day Type",
             "mode": "import",
             "source": {
               "type": "m",
@@ -138,7 +138,7 @@
         ]
       },
       {
-        "name": "Purchase Outcome",
+        "name": "Dim Purchase Outcome",
         "isHidden": false,
         "columns": [
           {
@@ -157,7 +157,7 @@
         ],
         "partitions": [
           {
-            "name": "Purchase Outcome",
+            "name": "Dim Purchase Outcome",
             "mode": "import",
             "source": {
               "type": "m",
@@ -167,7 +167,7 @@
         ]
       },
       {
-        "name": "Sessions",
+        "name": "Fact Sessions",
         "isHidden": false,
         "columns": [
           {
@@ -305,7 +305,7 @@
         ],
         "partitions": [
           {
-            "name": "Sessions",
+            "name": "Fact Sessions",
             "mode": "import",
             "source": {
               "type": "m",
@@ -315,7 +315,7 @@
         ]
       },
       {
-        "name": "Measures",
+        "name": "Analytics Measures",
         "isHidden": false,
         "columns": [
           {
@@ -328,7 +328,7 @@
         ],
         "partitions": [
           {
-            "name": "Measures",
+            "name": "Analytics Measures",
             "mode": "import",
             "source": {
               "type": "m",
@@ -339,21 +339,21 @@
         "measures": [
           {
             "name": "Sessions",
-            "expression": "COUNTROWS('Sessions')",
+            "expression": "COUNTROWS('Fact Sessions')",
             "formatString": "#,0",
             "description": "Count of sampled sessions, not site-wide traffic or tracked users.",
             "displayFolder": "Core metrics"
           },
           {
             "name": "Purchasing sessions",
-            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Purchase Outcome'[Outcome Key] = 1)),0)",
+            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Dim Purchase Outcome'[Outcome Key] = 1)),0)",
             "formatString": "#,0",
             "description": "Number of observed sessions with purchase outcome True.",
             "displayFolder": "Core metrics"
           },
           {
             "name": "Non-purchasing sessions",
-            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Purchase Outcome'[Outcome Key] = 0)),0)",
+            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Dim Purchase Outcome'[Outcome Key] = 0)),0)",
             "formatString": "#,0",
             "description": "Non-purchasing sessions",
             "displayFolder": "Core metrics"
@@ -367,84 +367,84 @@
           },
           {
             "name": "Mean bounce rate",
-            "expression": "AVERAGE('Sessions'[Bounce Rate])",
+            "expression": "AVERAGE('Fact Sessions'[Bounce Rate])",
             "formatString": "0.0%",
             "description": "Mean of GA-derived per-session feature; not a reconstructed aggregate GA rate.",
             "displayFolder": "Core metrics"
           },
           {
             "name": "Mean exit rate",
-            "expression": "AVERAGE('Sessions'[Exit Rate])",
+            "expression": "AVERAGE('Fact Sessions'[Exit Rate])",
             "formatString": "0.0%",
             "description": "Mean exit rate",
             "displayFolder": "Core metrics"
           },
           {
             "name": "Average page value",
-            "expression": "AVERAGE('Sessions'[Page Value])",
+            "expression": "AVERAGE('Fact Sessions'[Page Value])",
             "formatString": "0.00",
             "description": "Average source PageValues feature; currency unspecified; not actual revenue.",
             "displayFolder": "Engagement"
           },
           {
             "name": "Average product minutes",
-            "expression": "DIVIDE(AVERAGE('Sessions'[Product Seconds]),60)",
+            "expression": "DIVIDE(AVERAGE('Fact Sessions'[Product Seconds]),60)",
             "formatString": "0.0",
             "description": "Average product minutes",
             "displayFolder": "Engagement"
           },
           {
             "name": "Average session minutes",
-            "expression": "DIVIDE(AVERAGE('Sessions'[Total Seconds]),60)",
+            "expression": "DIVIDE(AVERAGE('Fact Sessions'[Total Seconds]),60)",
             "formatString": "0.0",
             "description": "Mean sum of three recorded page-category durations in minutes; not independently measured session duration.",
             "displayFolder": "Engagement"
           },
           {
             "name": "Average page count",
-            "expression": "AVERAGE('Sessions'[Total Pages])",
+            "expression": "AVERAGE('Fact Sessions'[Total Pages])",
             "formatString": "0.0",
             "description": "Average page count",
             "displayFolder": "Engagement"
           },
           {
             "name": "Average product pages",
-            "expression": "AVERAGE('Sessions'[Product Pages])",
+            "expression": "AVERAGE('Fact Sessions'[Product Pages])",
             "formatString": "0.0",
             "description": "Average product pages",
             "displayFolder": "Engagement"
           },
           {
             "name": "Average information pages",
-            "expression": "AVERAGE('Sessions'[Information Pages])",
+            "expression": "AVERAGE('Fact Sessions'[Information Pages])",
             "formatString": "0.0",
             "description": "Average information pages",
             "displayFolder": "Engagement"
           },
           {
             "name": "Average administrative pages",
-            "expression": "AVERAGE('Sessions'[Administrative Pages])",
+            "expression": "AVERAGE('Fact Sessions'[Administrative Pages])",
             "formatString": "0.0",
             "description": "Average administrative pages",
             "displayFolder": "Engagement"
           },
           {
             "name": "Returning sessions",
-            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Visitor'[Visitor Key] = 2)),0)",
+            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Dim Visitor'[Visitor Key] = 2)),0)",
             "formatString": "#,0",
             "description": "Returning sessions",
             "displayFolder": "Core metrics"
           },
           {
             "name": "New sessions",
-            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Visitor'[Visitor Key] = 1)),0)",
+            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Dim Visitor'[Visitor Key] = 1)),0)",
             "formatString": "#,0",
             "description": "New sessions",
             "displayFolder": "Core metrics"
           },
           {
             "name": "Other sessions",
-            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Visitor'[Visitor Key] = 3)),0)",
+            "expression": "COALESCE(CALCULATE([Sessions], KEEPFILTERS('Dim Visitor'[Visitor Key] = 3)),0)",
             "formatString": "#,0",
             "description": "Other sessions",
             "displayFolder": "Core metrics"
@@ -458,7 +458,7 @@
           },
           {
             "name": "Selected trend metric",
-            "expression": "SELECTEDVALUE('Trend metric'[Metric],\"Volume\")",
+            "expression": "SELECTEDVALUE('Trend Metric Selector'[Metric],\"Volume\")",
             "formatString": "",
             "description": "Disconnected single-select control; defaults to Volume.",
             "displayFolder": "Trend selector"
@@ -529,7 +529,7 @@
           },
           {
             "name": "Sessions KPI 1",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FF6D96' stop-opacity='.33'/><stop offset='1' stop-color='#FF6D96' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FF6D96' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FF6D96'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Sessions]),\"—\",FORMAT([Sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Observed sample</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FF6D96' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FF6D96' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FF6D96' stop-opacity='.33'/><stop offset='1' stop-color='#FF6D96' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FF6D96' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FF6D96'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Sessions]),\"—\",FORMAT([Sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Observed sample</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FF6D96' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FF6D96' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -537,7 +537,7 @@
           },
           {
             "name": "Purchasing sessions KPI 1",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Purchasing sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#A56BFF' stop-opacity='.33'/><stop offset='1' stop-color='#A56BFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#A56BFF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#A56BFF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Purchasing sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Purchasing sessions]),\"—\",FORMAT([Purchasing sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Ended in purchase</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#A56BFF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#A56BFF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Purchasing sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#A56BFF' stop-opacity='.33'/><stop offset='1' stop-color='#A56BFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#A56BFF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#A56BFF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Purchasing sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Purchasing sessions]),\"—\",FORMAT([Purchasing sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Ended in purchase</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#A56BFF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#A56BFF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -545,7 +545,7 @@
           },
           {
             "name": "Conversion rate KPI 1",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Conversion rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#23D7E9' stop-opacity='.33'/><stop offset='1' stop-color='#23D7E9' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#23D7E9' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#23D7E9'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Conversion rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Conversion rate]),\"—\",FORMAT([Conversion rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Purchases / sessions</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#23D7E9' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#23D7E9' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Conversion rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#23D7E9' stop-opacity='.33'/><stop offset='1' stop-color='#23D7E9' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#23D7E9' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#23D7E9'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Conversion rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Conversion rate]),\"—\",FORMAT([Conversion rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Purchases / sessions</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#23D7E9' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#23D7E9' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -553,7 +553,7 @@
           },
           {
             "name": "Mean bounce rate KPI 1",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Mean bounce rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FFBD63' stop-opacity='.33'/><stop offset='1' stop-color='#FFBD63' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FFBD63' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FFBD63'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Mean bounce rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Mean bounce rate]),\"—\",FORMAT([Mean bounce rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FFBD63' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FFBD63' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Mean bounce rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FFBD63' stop-opacity='.33'/><stop offset='1' stop-color='#FFBD63' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FFBD63' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FFBD63'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Mean bounce rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Mean bounce rate]),\"—\",FORMAT([Mean bounce rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FFBD63' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FFBD63' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -577,7 +577,7 @@
           },
           {
             "name": "Sessions KPI 5",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#DD4E79' stop-opacity='.33'/><stop offset='1' stop-color='#DD4E79' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#DD4E79' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#DD4E79'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Sessions]),\"—\",FORMAT([Sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Observed sample</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#DD4E79' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#DD4E79' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#DD4E79' stop-opacity='.33'/><stop offset='1' stop-color='#DD4E79' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#DD4E79' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#DD4E79'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Sessions]),\"—\",FORMAT([Sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Observed sample</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#DD4E79' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#DD4E79' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -585,7 +585,7 @@
           },
           {
             "name": "Purchasing sessions KPI 5",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Purchasing sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#7843D5' stop-opacity='.33'/><stop offset='1' stop-color='#7843D5' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#7843D5' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#7843D5'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Purchasing sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Purchasing sessions]),\"—\",FORMAT([Purchasing sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Ended in purchase</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#7843D5' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#7843D5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Purchasing sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#7843D5' stop-opacity='.33'/><stop offset='1' stop-color='#7843D5' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#7843D5' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#7843D5'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Purchasing sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Purchasing sessions]),\"—\",FORMAT([Purchasing sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Ended in purchase</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#7843D5' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#7843D5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -593,7 +593,7 @@
           },
           {
             "name": "Conversion rate KPI 5",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Conversion rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#008EAF' stop-opacity='.33'/><stop offset='1' stop-color='#008EAF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#008EAF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#008EAF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Conversion rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Conversion rate]),\"—\",FORMAT([Conversion rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Purchases / sessions</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#008EAF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#008EAF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Conversion rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#008EAF' stop-opacity='.33'/><stop offset='1' stop-color='#008EAF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#008EAF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#008EAF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Conversion rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Conversion rate]),\"—\",FORMAT([Conversion rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Purchases / sessions</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#008EAF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#008EAF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -601,7 +601,7 @@
           },
           {
             "name": "Mean bounce rate KPI 5",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Mean bounce rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#B77715' stop-opacity='.33'/><stop offset='1' stop-color='#B77715' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#B77715' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#B77715'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Mean bounce rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Mean bounce rate]),\"—\",FORMAT([Mean bounce rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#B77715' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#B77715' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Mean bounce rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#F5F6FF'/><stop offset='1' stop-color='#FFFFFF'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#B77715' stop-opacity='.33'/><stop offset='1' stop-color='#B77715' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#DDE0F1' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#B77715' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#B77715'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#576686' text-anchor='start'>Mean bounce rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#17213E'>\" & IF(ISBLANK([Mean bounce rate]),\"—\",FORMAT([Mean bounce rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#576686' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#B77715' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#B77715' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -625,7 +625,7 @@
           },
           {
             "name": "Sessions KPI 2",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FF6D96' stop-opacity='.33'/><stop offset='1' stop-color='#FF6D96' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FF6D96' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FF6D96'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Sessions]),\"—\",FORMAT([Sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Observed sample</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FF6D96' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FF6D96' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FF6D96' stop-opacity='.33'/><stop offset='1' stop-color='#FF6D96' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FF6D96' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FF6D96'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Sessions]),\"—\",FORMAT([Sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Observed sample</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FF6D96' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FF6D96' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -633,7 +633,7 @@
           },
           {
             "name": "New visitor sessions KPI 2",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([New sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#23D7E9' stop-opacity='.33'/><stop offset='1' stop-color='#23D7E9' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#23D7E9' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#23D7E9'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>New visitor sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([New sessions]),\"—\",FORMAT([New sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>New visitors</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#23D7E9' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#23D7E9' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([New sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#23D7E9' stop-opacity='.33'/><stop offset='1' stop-color='#23D7E9' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#23D7E9' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#23D7E9'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>New visitor sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([New sessions]),\"—\",FORMAT([New sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>New visitors</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#23D7E9' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#23D7E9' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -641,7 +641,7 @@
           },
           {
             "name": "Returning sessions KPI 2",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Returning sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#A56BFF' stop-opacity='.33'/><stop offset='1' stop-color='#A56BFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#A56BFF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#A56BFF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Returning sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Returning sessions]),\"—\",FORMAT([Returning sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Returning visitors</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#A56BFF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#A56BFF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Returning sessions]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#A56BFF' stop-opacity='.33'/><stop offset='1' stop-color='#A56BFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#A56BFF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#A56BFF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Returning sessions</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Returning sessions]),\"—\",FORMAT([Returning sessions],\"#,0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Returning visitors</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#A56BFF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#A56BFF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -649,7 +649,7 @@
           },
           {
             "name": "Conversion rate KPI 2",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Conversion rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FFBD63' stop-opacity='.33'/><stop offset='1' stop-color='#FFBD63' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FFBD63' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FFBD63'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Conversion rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Conversion rate]),\"—\",FORMAT([Conversion rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Purchases / sessions</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FFBD63' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FFBD63' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Conversion rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FFBD63' stop-opacity='.33'/><stop offset='1' stop-color='#FFBD63' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FFBD63' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FFBD63'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Conversion rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Conversion rate]),\"—\",FORMAT([Conversion rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Purchases / sessions</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FFBD63' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FFBD63' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -665,7 +665,7 @@
           },
           {
             "name": "Avg. page count KPI 3",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Average page count]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FF6D96' stop-opacity='.33'/><stop offset='1' stop-color='#FF6D96' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FF6D96' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FF6D96'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Avg. page count</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Average page count]),\"—\",FORMAT([Average page count],\"0.0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Recorded pages</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FF6D96' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FF6D96' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Average page count]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FF6D96' stop-opacity='.33'/><stop offset='1' stop-color='#FF6D96' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FF6D96' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FF6D96'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Avg. page count</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Average page count]),\"—\",FORMAT([Average page count],\"0.0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Recorded pages</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FF6D96' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FF6D96' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -673,7 +673,7 @@
           },
           {
             "name": "Avg. product minutes KPI 3",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Average product minutes]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#A56BFF' stop-opacity='.33'/><stop offset='1' stop-color='#A56BFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#A56BFF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#A56BFF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Avg. product minutes</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Average product minutes]),\"—\",FORMAT([Average product minutes],\"0.0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Product-page duration</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#A56BFF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#A56BFF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Average product minutes]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#A56BFF' stop-opacity='.33'/><stop offset='1' stop-color='#A56BFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#A56BFF' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#A56BFF'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Avg. product minutes</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Average product minutes]),\"—\",FORMAT([Average product minutes],\"0.0\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Product-page duration</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#A56BFF' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#A56BFF' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -681,7 +681,7 @@
           },
           {
             "name": "Mean bounce rate KPI 3",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Mean bounce rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#23D7E9' stop-opacity='.33'/><stop offset='1' stop-color='#23D7E9' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#23D7E9' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#23D7E9'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Mean bounce rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Mean bounce rate]),\"—\",FORMAT([Mean bounce rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#23D7E9' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#23D7E9' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Mean bounce rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#23D7E9' stop-opacity='.33'/><stop offset='1' stop-color='#23D7E9' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#23D7E9' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#23D7E9'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Mean bounce rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Mean bounce rate]),\"—\",FORMAT([Mean bounce rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#23D7E9' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#23D7E9' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -689,7 +689,7 @@
           },
           {
             "name": "Mean exit rate KPI 3",
-            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Month'[Month Key]), \"@v\", CALCULATE([Mean exit rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FFBD63' stop-opacity='.33'/><stop offset='1' stop-color='#FFBD63' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FFBD63' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FFBD63'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Mean exit rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Mean exit rate]),\"—\",FORMAT([Mean exit rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FFBD63' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FFBD63' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
+            "expression": "VAR PointsTable = FILTER(ADDCOLUMNS(VALUES('Dim Month'[Month Key]), \"@v\", CALCULATE([Mean exit rate]), \"@rows\", CALCULATE([Sessions])), [@rows] > 0 && NOT ISBLANK([@v]))\nVAR MaxV = MAXX(PointsTable, [@v])\nVAR MinV = MINX(PointsTable, [@v])\nVAR Points = CONCATENATEX(PointsTable, FORMAT(228+('Dim Month'[Month Key]-1)*13.5,\"0.0\",\"en-US\") & \",\" & FORMAT(126-57*DIVIDE([@v]-MinV,MaxV-MinV,0),\"0.0\",\"en-US\"), \" \", 'Dim Month'[Month Key], ASC)\nVAR ImageText = \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 403 165' width='403' height='165'><defs><linearGradient id='card' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#1B2240'/><stop offset='1' stop-color='#171D35'/></linearGradient><linearGradient id='spark' x1='0' y1='0' x2='0' y2='1'><stop stop-color='#FFBD63' stop-opacity='.33'/><stop offset='1' stop-color='#FFBD63' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='401' height='163' rx='16' fill='url(#card)' opacity='1' stroke='#2C3655' stroke-width='1'/><rect x='19' y='19' width='27' height='27' rx='7' fill='#FFBD63' opacity='0.2'/><circle cx='32' cy='32' r='4' fill='#FFBD63'/><text x='57' y='38' font-family='Segoe UI' font-size='17' font-weight='600' fill='#A3ADCD' text-anchor='start'>Mean exit rate</text><text x='22' y='100' font-family='Segoe UI' font-size='45' font-weight='700' fill='#F5F6FF'>\" & IF(ISBLANK([Mean exit rate]),\"—\",FORMAT([Mean exit rate],\"0.0%\",\"en-US\")) & \"</text><text x='23' y='136' font-family='Segoe UI' font-size='14' font-weight='400' fill='#A3ADCD' text-anchor='start'>Mean source feature</text><polygon points='228,134 \" & Points & \" 377,134' fill='url(#spark)'/><polyline fill='none' stroke='#FFBD63' stroke-width='7' opacity='.12' stroke-linejoin='round' points='\" & Points & \"'/><polyline fill='none' stroke='#FFBD63' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' points='\" & Points & \"'/></svg>\"\nRETURN SUBSTITUTE(SUBSTITUTE(ImageText, \"%\", \"%25\"), \"#\", \"%23\")",
             "formatString": "",
             "description": "Filter-aware DAX SVG KPI with gradient sparkline.",
             "displayFolder": "Design",
@@ -705,7 +705,7 @@
           },
           {
             "name": "Star schema diagram",
-            "expression": "\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1590 450' width='1590' height='450'><rect x='0' y='0' width='1590' height='450' rx='15' fill='%23171D35' opacity='1'/><path d='M305 72 L590 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='311' y='64' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='576' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='20' y='30' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='35' y='65' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Month</text><text x='35' y='94' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Month Key • Month • Quarter</text><path d='M305 212 L590 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='311' y='204' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='576' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='20' y='170' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='35' y='205' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Visitor</text><text x='35' y='234' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Visitor Key • Visitor Type</text><path d='M305 352 L590 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='311' y='344' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='576' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='20' y='310' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='35' y='345' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Traffic</text><text x='35' y='374' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Traffic Key • Traffic Code</text><path d='M1260 72 L1000 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='1242' y='64' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='1007' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='1260' y='30' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='1275' y='65' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Day Type</text><text x='1275' y='94' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Day Key • Weekend / weekday</text><path d='M1260 212 L1000 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='1242' y='204' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='1007' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='1260' y='170' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='1275' y='205' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Purchase Outcome</text><text x='1275' y='234' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Outcome Key • Purchase flag</text><rect x='1260' y='310' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='1275' y='345' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Trend metric</text><text x='1275' y='374' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Disconnected metric selector</text><rect x='590' y='139' width='410' height='158' rx='16' fill='%23382D68' opacity='1' stroke='%23A56BFF' stroke-width='1'/><text x='610' y='182' font-family='Segoe UI' font-size='30' font-weight='700' fill='%23F5F6FF' text-anchor='start'>Sessions (fact)</text><text x='610' y='218' font-family='Segoe UI' font-size='19' font-weight='400' fill='%23A3ADCD' text-anchor='start'>12,330 observed session rows</text><text x='610' y='248' font-family='Segoe UI' font-size='15' font-weight='400' fill='%23A3ADCD' text-anchor='start'>5 foreign keys • page counts &amp; durations</text><text x='610' y='275' font-family='Segoe UI' font-size='15' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Bounce, exit, page value, coded attributes</text><rect x='590' y='345' width='410' height='64' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='610' y='374' font-family='Segoe UI' font-size='21' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Measures</text><text x='610' y='396' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Reusable DAX measures and SVG display logic</text></svg>\"",
+            "expression": "\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1590 450' width='1590' height='450'><rect x='0' y='0' width='1590' height='450' rx='15' fill='%23171D35' opacity='1'/><path d='M305 72 L590 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='311' y='64' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='576' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='20' y='30' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='35' y='65' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Dim Month</text><text x='35' y='94' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Month Key • Month • Quarter</text><path d='M305 212 L590 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='311' y='204' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='576' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='20' y='170' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='35' y='205' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Dim Visitor</text><text x='35' y='234' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Visitor Key • Visitor Type</text><path d='M305 352 L590 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='311' y='344' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='576' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='20' y='310' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='35' y='345' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Dim Traffic</text><text x='35' y='374' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Traffic Key • Traffic Code</text><path d='M1260 72 L1000 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='1242' y='64' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='1007' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='1260' y='30' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='1275' y='65' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Dim Day Type</text><text x='1275' y='94' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Day Key • Weekend / weekday</text><path d='M1260 212 L1000 220' fill='none' stroke='%23A56BFF' stroke-width='2.5'/><text x='1242' y='204' font-family='Segoe UI' font-size='15' font-weight='700' fill='%2323D7E9' text-anchor='start'>1</text><text x='1007' y='215' font-family='Segoe UI' font-size='17' font-weight='700' fill='%2323D7E9' text-anchor='start'>*</text><rect x='1260' y='170' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='1275' y='205' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Dim Purchase Outcome</text><text x='1275' y='234' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Outcome Key • Purchase flag</text><rect x='1260' y='310' width='285' height='87' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='1275' y='345' font-family='Segoe UI' font-size='23' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Trend Metric Selector</text><text x='1275' y='374' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Disconnected metric selector</text><rect x='590' y='139' width='410' height='158' rx='16' fill='%23382D68' opacity='1' stroke='%23A56BFF' stroke-width='1'/><text x='610' y='182' font-family='Segoe UI' font-size='30' font-weight='700' fill='%23F5F6FF' text-anchor='start'>Fact Sessions</text><text x='610' y='218' font-family='Segoe UI' font-size='19' font-weight='400' fill='%23A3ADCD' text-anchor='start'>12,330 observed session rows</text><text x='610' y='248' font-family='Segoe UI' font-size='15' font-weight='400' fill='%23A3ADCD' text-anchor='start'>5 foreign keys • page counts &amp; durations</text><text x='610' y='275' font-family='Segoe UI' font-size='15' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Bounce, exit, page value, coded attributes</text><rect x='590' y='345' width='410' height='64' rx='13' fill='%23121830' opacity='1' stroke='%232C3655' stroke-width='1'/><text x='610' y='374' font-family='Segoe UI' font-size='21' font-weight='650' fill='%23F5F6FF' text-anchor='start'>Analytics Measures</text><text x='610' y='396' font-family='Segoe UI' font-size='14' font-weight='400' fill='%23A3ADCD' text-anchor='start'>Reusable DAX measures and SVG display logic</text></svg>\"",
             "formatString": "",
             "description": "Original vector design layer, not a screen image.",
             "displayFolder": "Design",
@@ -714,7 +714,7 @@
         ]
       },
       {
-        "name": "Trend metric",
+        "name": "Trend Metric Selector",
         "columns": [
           {
             "name": "Metric",
@@ -733,7 +733,7 @@
         ],
         "partitions": [
           {
-            "name": "Trend metric",
+            "name": "Trend Metric Selector",
             "mode": "import",
             "source": {
               "type": "m",
@@ -746,45 +746,45 @@
     "relationships": [
       {
         "name": "06dbe254-a45e-49e2-875e-bb5d482ded58",
-        "fromTable": "Sessions",
+        "fromTable": "Fact Sessions",
         "fromColumn": "Month Key",
-        "toTable": "Month",
+        "toTable": "Dim Month",
         "toColumn": "Month Key",
         "crossFilteringBehavior": "oneDirection",
         "isActive": true
       },
       {
         "name": "5e7da7a7-b4a8-4729-929f-41b6e395ad24",
-        "fromTable": "Sessions",
+        "fromTable": "Fact Sessions",
         "fromColumn": "Visitor Key",
-        "toTable": "Visitor",
+        "toTable": "Dim Visitor",
         "toColumn": "Visitor Key",
         "crossFilteringBehavior": "oneDirection",
         "isActive": true
       },
       {
         "name": "6984757a-bd80-451f-8e26-8cdb7107d910",
-        "fromTable": "Sessions",
+        "fromTable": "Fact Sessions",
         "fromColumn": "Traffic Key",
-        "toTable": "Traffic",
+        "toTable": "Dim Traffic",
         "toColumn": "Traffic Key",
         "crossFilteringBehavior": "oneDirection",
         "isActive": true
       },
       {
         "name": "6cef2d45-d088-4286-b345-ad9bbd215645",
-        "fromTable": "Sessions",
+        "fromTable": "Fact Sessions",
         "fromColumn": "Day Key",
-        "toTable": "Day Type",
+        "toTable": "Dim Day Type",
         "toColumn": "Day Key",
         "crossFilteringBehavior": "oneDirection",
         "isActive": true
       },
       {
         "name": "8c0e9008-43a8-401b-82a8-c781f21757a6",
-        "fromTable": "Sessions",
+        "fromTable": "Fact Sessions",
         "fromColumn": "Outcome Key",
-        "toTable": "Purchase Outcome",
+        "toTable": "Dim Purchase Outcome",
         "toColumn": "Outcome Key",
         "crossFilteringBehavior": "oneDirection",
         "isActive": true
@@ -793,7 +793,7 @@
     "annotations": [
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"Month\", \"Visitor\", \"Traffic\", \"Day Type\", \"Purchase Outcome\", \"Sessions\", \"Trend metric\", \"Measures\"]"
+        "value": "[\"Dim Month\", \"Dim Visitor\", \"Dim Traffic\", \"Dim Day Type\", \"Dim Purchase Outcome\", \"Fact Sessions\", \"Trend Metric Selector\", \"Analytics Measures\"]"
       }
     ]
   }
