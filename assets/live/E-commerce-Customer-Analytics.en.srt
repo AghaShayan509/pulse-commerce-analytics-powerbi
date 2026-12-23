@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,000
+E-commerce Customer Analytics. A portfolio project built in native Power BI.
+
+2
+00:00:05,000 --> 00:00:13,000
+The baseline shows twelve thousand three hundred and thirty sessions, one thousand nine hundred and eight purchases, and fifteen point five percent conversion.
+
+3
+00:00:13,000 --> 00:00:23,000
+With May selected, the report shows three thousand three hundred and sixty-four sessions, three hundred and sixty-five purchases, and ten point nine percent conversion.
+
+4
+00:00:23,000 --> 00:00:33,000
+The acquisition page compares traffic codes, visitor conversion, and weekdays versus weekends. New visitors convert at a higher rate than returning visitors.
+
+5
+00:00:33,000 --> 00:00:43,000
+The engagement page compares page depth and recorded time. Purchasing sessions averaged fifty-two point four pages, versus thirty-one point three for non-purchasing sessions.
+
+6
+00:00:43,000 --> 00:00:52,000
+Five lookup dimensions connect to the session fact, supporting reusable DAX measures and a disconnected metric selector. The source data is documented.
+
+7
+00:00:52,000 --> 00:00:57,000
+A light overview offers the same metrics in a different visual theme.
+
+8
+00:00:57,000 --> 00:01:00,000
+Built in native Power BI.

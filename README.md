@@ -1,12 +1,41 @@
 # E-commerce Customer Analytics | Power BI
 
+## Video walkthrough
+
+[![Watch the 60-second Power BI walkthrough](assets/live/overview.png)](https://raw.githubusercontent.com/AghaShayan509/pulse-commerce-analytics-powerbi/main/assets/live/E-commerce-Customer-Analytics-Power-BI-Walkthrough.mp4)
+
+[▶ Watch or download the 60-second walkthrough (MP4)](https://raw.githubusercontent.com/AghaShayan509/pulse-commerce-analytics-powerbi/main/assets/live/E-commerce-Customer-Analytics-Power-BI-Walkthrough.mp4) · [English captions (SRT)](assets/live/E-commerce-Customer-Analytics.en.srt)
+
+The video uses actual Power BI Service PDF-captured report states, including the verified May month filter; it is an edited walkthrough of those live exports, not a continuous screen recording.
+
+## Live report captures
+
+The clickable overview image above is the clean, actual published report canvas.
+
+| Report state | Sessions | Purchasing sessions | Conversion |
+|---|---:|---:|---:|
+| All observed months | 12,330 | 1,908 | 15.5% |
+| May filter selected | 3,364 | 365 | 10.9% |
+
+![Actual Power BI May-filtered overview](assets/live/may.png)
+
+![Actual published Power BI semantic model page](assets/live/data-model.png)
+
+| Acquisition | Engagement |
+|---|---|
+| ![Actual Power BI acquisition page](assets/live/acquisition.png) | ![Actual Power BI engagement page](assets/live/engagement.png) |
+
+![Actual Power BI light overview](assets/live/light-overview.png)
+
+The six clean screenshots above come from the published report canvas, without Microsoft account details or browser interface. [Walkthrough source and media verification](assets/live/walkthrough-verification.json).
+
 An interactive customer analytics report built on the documented, public UCI e-commerce session dataset. The report examines purchase intent, monthly session activity, visitor cohorts, anonymized traffic types and engagement patterns.
 
-## Report preview
+## Report design concepts
 
 ![Dark executive overview design concept](assets/desktop-overview.png)
 
-*The images in this repository are source-backed design mockups of the revised report direction, not screenshots captured from the Power BI rendering engine.*
+*The following concept illustrations were used to plan the revised report direction. Actual Power BI Service renders are above.*
 
 | Acquisition | Engagement |
 |---|---|
@@ -58,15 +87,15 @@ The original UCI CSV is included unmodified. All 12,330 records are retained, in
 
 ## Desktop compatibility patch
 
-Power BI Desktop rejected the reserved table name `Measures`. The table is now named `Analytics Measures`, and all native report field bindings and semantic model references have been migrated. The remaining model tables use explicit Dim, Fact or Selector names to avoid exact engine-keyword collisions. The source rows, measures, report design, mobile layouts and project filenames are unchanged. The compatibility patch has been validated structurally; actual Desktop opening remains to be confirmed.
+Power BI Desktop rejected the reserved table name `Measures`. The table is now named `Analytics Measures`, and all native report field bindings and semantic model references have been migrated. The remaining model tables use explicit Dim, Fact or Selector names to avoid exact engine-keyword collisions. The source rows, measures, report design, mobile layouts and project filenames are unchanged. The compatibility patch was validated structurally, and the corrected report was opened in Power BI Desktop and published to Power BI Service.
 
 ## Implementation and validation
 
 - Power BI Project (PBIP), enhanced report (PBIR), TMSL semantic model (model.bim), Power Query M and DAX.
 - 85 native visual containers, 53 explicitly configured mobile placements across five report pages, 50 measures, 16 native charts with tooltip fields and 122 checked model-field references.
 - Microsoft report authoring CLI: **0 errors** for the Desktop compatibility patch; one warning because the remote root PBIP schema was unreachable (the root file is unchanged). All five model relationships, compressed fact data, SVG frame XML, selector bindings and official mobile layout schema were independently validated.
-- Actual Power BI Desktop or Service rendering and interaction testing remain necessary. The visual previews are not engine captures.
+- Actual Power BI Service rendering is verified for all five report pages. The May month filter was applied and exported from the published report, and its session counts and conversion rate match the model. The walkthrough is an edited sequence of genuine report exports, not a continuous screen recording. Other interactions and phone rendering have not been independently recorded.
 
 Download or clone all project files together. Open `E-commerce Customer Analytics.pbip` in current Power BI Desktop, refresh, and test the navigation, filters and trend selector. Select **View → Mobile layout** to inspect the phone placements. No external credentials or absolute file paths are required to refresh the embedded data.
 
-See [data dictionary](docs/data-dictionary.md), [audit](docs/audit.json), [validation](docs/validation.json) and [walkthrough narration](docs/walkthrough.md).
+See [data dictionary](docs/data-dictionary.md), [audit](docs/audit.json), [validation](docs/validation.json) and [original walkthrough plan](docs/walkthrough.md).

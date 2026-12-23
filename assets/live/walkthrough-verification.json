@@ -1,0 +1,37 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "15/1"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 1,
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "format": {
+    "duration": "60.000000",
+    "size": "5239078"
+  },
+  "provenance": {
+    "source": "Genuine Power BI Service PDF export; actual captured report states, not screen recording",
+    "baseline_pdf_sha256": "4934f4f757b03e8d9a546363dca152fba368f1c1cd4ff028a17027f6d0c49c23",
+    "may_pdf_sha256": "793c4dec9d6c15e06d5430f1c1a88bf649fd669c406211c1bab862997523cf37",
+    "baseline_sessions": 12330,
+    "baseline_purchasing_sessions": 1908,
+    "baseline_conversion_display": "15.5%",
+    "may_sessions": 3364,
+    "may_purchasing_sessions": 365,
+    "may_conversion_display": "10.9%",
+    "voice": "Kokoro am_liam, en-us",
+    "no_cursor": true,
+    "no_account_chrome": true,
+    "no_mockups": true
+  }
+}
