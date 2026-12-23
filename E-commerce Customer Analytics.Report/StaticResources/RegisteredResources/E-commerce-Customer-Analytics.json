@@ -1,0 +1,34 @@
+{
+  "name": "E-commerce-Customer-Analytics.json",
+  "dataColors": [
+    "#A56BFF",
+    "#23D7E9",
+    "#FF6D96",
+    "#FFBD63",
+    "#50D6AD",
+    "#6174C9"
+  ],
+  "background": "#090D20",
+  "foreground": "#F5F6FF",
+  "tableAccent": "#A56BFF",
+  "good": "#23D7E9",
+  "neutral": "#A3ADCD",
+  "bad": "#FF6D96",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#F1F4FF"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#F1F4FF"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 29,
+      "color": "#F1F4FF"
+    }
+  }
+}

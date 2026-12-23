@@ -1,66 +1,22 @@
 {
-  "rows": 12330,
-  "purchases": 1908,
-  "conversion": 0.15474452554744525,
-  "nulls": 0,
+  "data_source": "UCI Online Shoppers Purchasing Intention Dataset, DOI 10.24432/C5F88Q",
+  "data_license": "CC BY 4.0",
+  "source_rows": 12330,
+  "purchasing_sessions": 1908,
+  "conversion_rate": 0.15474452554744525,
+  "null_fields": 0,
   "identical_feature_rows": 125,
-  "month_counts": {
-    "Aug": {
-      "size": 433,
-      "sum": 76
-    },
-    "Dec": {
-      "size": 1727,
-      "sum": 216
-    },
-    "Feb": {
-      "size": 184,
-      "sum": 3
-    },
-    "Jul": {
-      "size": 432,
-      "sum": 66
-    },
-    "June": {
-      "size": 288,
-      "sum": 29
-    },
-    "Mar": {
-      "size": 1907,
-      "sum": 192
-    },
-    "May": {
-      "size": 3364,
-      "sum": 365
-    },
-    "Nov": {
-      "size": 2998,
-      "sum": 760
-    },
-    "Oct": {
-      "size": 549,
-      "sum": 115
-    },
-    "Sep": {
-      "size": 448,
-      "sum": 86
-    }
-  },
   "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
-  "pages": 5,
-  "relationships": 5,
-  "native_visuals": 79,
-  "measures": 39,
-  "model_table_sizes": {
-    "Month": 12,
-    "Visitor": 3,
-    "Traffic": 20,
-    "Day Type": 2,
-    "Purchase Outcome": 2,
-    "Sessions": 12330,
-    "Measures": 1
-  },
-  "all_relationship_fk_integrity": true,
-  "all_visual_model_references_valid": true,
-  "mobile_placements": 49
+  "dimensions": 5,
+  "relationships_verified": 5,
+  "disconnected_trend_selector_verified": 2,
+  "tooltip_bound_native_charts": 16,
+  "visual_model_field_references_verified": 122,
+  "visual_count": 85,
+  "native_mobile_placements": 53,
+  "native_mobile_pages": 5,
+  "measures": 50,
+  "static_svg_xml_validated": 6,
+  "native_pbip_authoring_cli": "0 errors, 0 warnings",
+  "engine_rendered": false
 }

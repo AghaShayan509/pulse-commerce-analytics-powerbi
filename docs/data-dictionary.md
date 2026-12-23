@@ -30,3 +30,9 @@ Purchase Outcome: no purchase / purchase.
 
 ## Checks
 All fact keys resolve to unique dimension keys. No source missing values. 125 duplicated feature vectors retained because no actual source identifier exists. Monetary revenue, live traffic total, real channel names, exact dates and identities are not available.
+
+## V2 disconnected selector
+Trend metric contains two values: Volume and Conversion. It has no relationship in the semantic model. The selected display measure evaluates Volume by default, then returns either purchasing/non-purchasing counts or the purchase rate in percent. Both overview pages have a native single-select slicer attached to this table.
+
+## V2 dynamic display measures
+Native Card image measures use gradient SVG sparklines calculated from observed monthly values. The aesthetic surfaces and calligraphy are original vector artwork. Returning, new and other shares use the selected session count as denominator, with explicit segmented share display. Native charts retain tooltip bindings and normal Power BI filtering.

@@ -1,67 +1,68 @@
-# Pulse Commerce Analytics | Power BI
+# E-commerce Customer Analytics | Power BI
 
-A portfolio-ready analysis of anonymized e-commerce sessions, built from a documented public research dataset. The report explores how purchase conversion varies across observed months, visitor types and traffic codes, and compares engagement signals for purchasing and non-purchasing sessions.
+An interactive customer analytics report built on the documented, public UCI e-commerce session dataset. The report examines purchase intent, monthly session activity, visitor cohorts, anonymized traffic types and engagement patterns.
 
-![Desktop overview design preview](assets/desktop-overview.png)
+## Report preview
 
-*Source-backed design preview, not a screenshot of the Power BI engine. The PBIP source contains native, interactive report pages.*
+![Dark executive overview design concept](assets/desktop-overview.png)
 
-## What it covers
+*The images in this repository are source-backed design mockups of the revised report direction, not screenshots captured from the Power BI rendering engine.*
 
-- **Overview:** sessions, purchasing sessions, conversion, mean bounce-rate feature, monthly volume and outcome / visitor composition.
-- **Acquisition:** traffic groups, visitor cohort conversion, a traffic-code scorecard and weekday/weekend comparison.
-- **Engagement:** page counts, recorded duration, mean bounce and exit features, and purchase-outcome comparison.
-- **Data model:** five lookup dimensions and one session-grain fact, with original measures and methodology.
-- **Light overview:** the same overview metrics in an alternate light palette.
-- **Phone layout:** native PBIR per-visual mobile placements for all five pages; the desktop navigation/background is excluded from phone view to avoid shrinking text.
+| Acquisition | Engagement |
+|---|---|
+| ![Acquisition design preview](assets/acquisition.png) | ![Engagement design preview](assets/engagement.png) |
 
-![Phone layout design preview](assets/mobile-overview.png)
+### Alternate theme and phone layout
 
-## Report page design previews
+![Light executive overview design concept](assets/light-overview.png)
 
-![Acquisition design preview](assets/acquisition.png)
+![Mobile design concept](assets/mobile-overview.png)
 
-![Engagement design preview](assets/engagement.png)
+## Interactive features
 
-![Light overview design preview](assets/light-overview.png)
+- **Metric switch:** the native Volume / Conversion slicer controls a disconnected selector table and three DAX trend measures. Volume mode compares purchasing with non-purchasing sessions. Conversion mode shows the observed purchase rate in percent.
+- **Filter-aware KPI storytelling:** native Card visuals render original DAX SVG images featuring dynamic miniature charts, gradient fills, contextual values and color accents. Month, visitor and traffic-code slicers filter the model.
+- **Native analytical visuals:** smooth area-shaded line trends, segmented purchase-outcome bars, native donut charts, stacked page-depth columns and traffic scorecards. Chart tooltips include relevant session counts and conversion metrics.
+- **Dynamic cohort composition:** DAX renders a segmented share strip showing returning, new and other visitors within the selected session population. The native visitor donut remains interactive.
+- **Navigation:** transparent native navigation controls provide page access, a direct traffic-scorecard link and a switch between dark and light overview pages.
+- **Mobile:** each of the five report pages has explicit native PBIR per-visual phone placements. Wide desktop backgrounds and sidebar navigation are excluded from the phone canvas.
 
-## Dataset and attribution
+## Data model
+
+![Semantic model page design preview](assets/data-model.png)
+
+![Actual semantic model relationship diagram](assets/Star-Schema.svg)
+
+The report contains five active single-direction, one-to-many lookup relationships connected to the fact table at sampled-session grain. The Trend metric table is intentionally disconnected: its selection changes the trend measures rather than filtering the fact. All source observations are included in an embedded compressed CSV used by Power Query.
+
+## Observed results
+
+| Metric | Definition | Selected full sample |
+|---|---|---:|
+| Sessions | Count of sampled records | 12,330 |
+| Purchasing sessions | Count with source purchase outcome true | 1,908 |
+| Conversion rate | Purchasing sessions / sessions | 15.47% |
+| Mean bounce rate | Arithmetic mean of the source bounce feature | 2.22% |
+| Mean exit rate | Arithmetic mean of the source exit feature | 4.31% |
+| Average product minutes | Mean recorded product-page duration, converted from seconds | 19.91 |
+
+The source is a historical research sample, not a complete site analytics feed. January and April have no sampled rows; they are not zero-traffic months. The site, monetary revenue, channel names and region/browser/OS label mappings are not supplied. The revenue column is a Boolean purchase-outcome flag. Page value is an analytics feature, not actual revenue, and no currency is assigned. Relationships between browsing behavior and purchase outcome are descriptive, not causal.
+
+## Dataset attribution
 
 Sakar, C. & Kastro, Y. (2018). *Online Shoppers Purchasing Intention Dataset* [Dataset]. UCI Machine Learning Repository. [DOI 10.24432/C5F88Q](https://doi.org/10.24432/C5F88Q).
 
 [Primary dataset and documentation](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset) · [Kaggle mirror listing](https://www.kaggle.com/datasets/imakash3011/online-shoppers-purchasing-intention-dataset) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-This project uses the primary UCI download, not a Kaggle competition submission. The original source has 12,330 session feature vectors, 1,908 of which end in a purchase. It contains no missing fields. We retain all rows, including 125 feature-identical records, because the source has no original unique session IDs. The transformation adds an internal row key, derives page count and duration sums, and gives encoded categories readable labels without assigning invented channels, countries or device names.
+The original UCI CSV is included unmodified. All 12,330 records are retained, including 125 feature-identical rows, because no source session identifiers are supplied. A sequential internal key is added, page count and duration sums are derived, and encoded categories receive readable labels without invented channel, country or device names.
 
-![Data model page design preview](assets/data-model.png)
+## Implementation and validation
 
-## Data model
+- Power BI Project (PBIP), enhanced report (PBIR), TMSL semantic model (model.bim), Power Query M and DAX.
+- 85 native visual containers, 53 explicitly configured mobile placements across five report pages, 50 measures, 16 native charts with tooltip fields and 122 checked model-field references.
+- Microsoft report authoring CLI: **0 errors and 0 warnings** for V2. All five model relationships, compressed fact data, SVG frame XML, selector bindings and official mobile layout schema were independently validated.
+- Actual Power BI Desktop or Service rendering and interaction testing remain necessary. The visual previews are not engine captures.
 
-![Model diagram](assets/Star-Schema.svg)
+Download or clone all project files together. Open `E-commerce Customer Analytics.pbip` in current Power BI Desktop, refresh, and test the navigation, filters and trend selector. Select **View → Mobile layout** to inspect the phone placements. No external credentials or absolute file paths are required to refresh the embedded data.
 
-Five active, single-direction, one-to-many relationships connect Month, Visitor, Traffic, Day Type and Purchase Outcome to Sessions. The model stores all original observations in a compressed, embedded Power Query CSV, so the project can refresh without local file dependencies or credentials.
-
-The README diagram is a separate original vector, not a Desktop Model view screenshot.
-
-## Metric definitions and observed results
-
-| Metric | Definition | All sample |
-|---|---|---:|
-| Sessions | Count of sampled records | 12,330 |
-| Purchasing sessions | Count of records with purchase flag true | 1,908 |
-| Conversion rate | Purchasing sessions / sessions | 15.47% |
-| Mean bounce rate | Arithmetic mean of the source-derived bounce feature | 2.22% |
-| Mean exit rate | Arithmetic mean of the source-derived exit feature | 4.31% |
-| Average product minutes | Mean recorded product-page duration, converted from seconds | 19.91 |
-
-The dataset describes a historical research sample, not a complete site analytics feed. January and April have no sampled rows; they are not zero-traffic months. The site, monetary revenue, channel names and region/browser/OS label mappings are not supplied. Page value is a source analytic feature, not actual revenue, and no currency is assigned. No claims of causal effects or site-wide extrapolation are made.
-
-## Technical details
-
-- Power BI Project (**PBIP**), enhanced report (**PBIR**), TMSL semantic model (**model.bim**), Power Query M and DAX.
-- Native Power BI line, clustered column/bar, donut, table, slicer and navigation visuals. Native Card image measures handle the decorative frames and dynamic KPI sparklines using original SVG, not HTML or third-party visual packages.
-- Download or clone all project files together. Open `Pulse Commerce.pbip` in current Power BI Desktop, enable PBIP/PBIR preview features if needed, select Refresh and open the report. Desktop page navigation may require Ctrl+Click; report tabs remain available.
-- Select **View → Mobile layout** to inspect the phone layout, then publish to an authorized Power BI workspace if desired.
-- Validation: report authoring CLI found zero errors and one warning due to unreachable PBIP root schema. Embedded fact data, relationships and every visual's model references were independently checked. Each mobile layout definition passed the official Microsoft mobile state schema. The report has not yet been rendered by a Power BI Windows or Service engine, so visual and interactive verification there remains necessary.
-
-See `docs/data-dictionary.md`, `docs/audit.json`, `docs/validation.json` and `docs/walkthrough.md`.
+See [data dictionary](docs/data-dictionary.md), [audit](docs/audit.json), [validation](docs/validation.json) and [walkthrough narration](docs/walkthrough.md).

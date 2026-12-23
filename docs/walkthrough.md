@@ -1,11 +1,11 @@
-# 60-second English portfolio walkthrough (Liam voice)
-The visual timing below is intended for actual Power BI capture after the report is opened and checked. Until then, the preview artwork must be explicitly labelled a design preview.
+# Approximately 60-second English walkthrough (Liam voice)
+The sequence is for actual Power BI capture after Desktop or Service rendering and interactions have been verified. Preview assets must be identified as design mockups until then.
 
 | Time | Show | Narration |
 |---|---|---|
-| 0–10s | Dark overview. Highlight top metrics. | Pulse Commerce explores twelve thousand three hundred and thirty real e-commerce sessions. Four headline metrics show traffic, purchasing sessions, conversion and mean bounce rate. |
-| 10–20s | Monthly trend and conversion chart. Choose and reset a Month filter. | Monthly trends reveal where the sampled traffic and purchasing activity changed. Select a month, visitor type or traffic code, and every related metric responds. |
-| 20–31s | Acquisition. Click visitor type and traffic group. | Acquisition compares the anonymized traffic codes, returning and new visitors, and weekday versus weekend conversion, without inventing channel names. |
-| 31–42s | Engagement. Show comparative charts and table. | The engagement view compares page depth, recorded duration, and bounce and exit features, including the differences between purchasing and non-purchasing sessions. |
-| 42–51s | Data model. | A session-level fact connects five dimensions in a star schema, with reusable DAX measures and embedded Power Query data. |
-| 51–60s | Light overview and phone layout. | The same report includes a light overview and a dedicated mobile layout. Native Power BI visuals, a transparent data source, and consistent metrics put the analysis first. |
+| 0–10s | Dark overview and filter-aware KPI sparklines. | E-commerce Customer Analytics explores twelve thousand three hundred and thirty real sessions. Four headline indicators provide a concise view of traffic, purchasing activity, conversion and mean bounce rate. |
+| 10–22s | Switch Volume to Conversion, then use and reset the visitor filter. | Switch from purchase-outcome volume to conversion without leaving the overview. Select a visitor type or traffic code, and the linked charts and segmented cohort composition update. |
+| 22–33s | Acquisition stacked chart and tooltip. Navigate via traffic detail. | The acquisition view compares anonymized traffic codes, visitor cohorts and weekday versus weekend conversion. Hover over the chart for additional context. |
+| 33–44s | Engagement stacked page depth chart and outcome table. | Engagement shows page depth, recorded duration and bounce and exit features, with a comparison of purchasing and non-purchasing sessions. |
+| 44–52s | Data model diagram. | Five connected dimensions organize the session-level fact. A separate metric selector controls the trend with reusable DAX measures. |
+| 52–60s | Switch to light overview and phone layout. | The same report includes a light overview and phone-optimized layouts, with native Power BI visuals and a transparent public data source. |

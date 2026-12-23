@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "E-commerce Customer Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f78e9f1-756f-40c4-9a48-849314c3977c"
+  }
+}
